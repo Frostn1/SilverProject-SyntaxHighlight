@@ -1,0 +1,3 @@
+*.vsix
+test/**
+vsc-extension-quickstart.md
