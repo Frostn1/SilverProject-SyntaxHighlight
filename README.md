@@ -1,9 +1,15 @@
-# Silver-Project Syntax-Highlight
+# Silver syntax highlight
 
-This is a vs code syntax highlighter for the Silver Programming language.
-Can be found here -https://github.com/Frostn1/Silver-Project-.
+VS Code syntax highlighting for [Silver](https://github.com/Frostn1/Silver-Project) `.si` files and the `.base` files it exports.
 
-## Usage
-Clone this repo to use `.vscode\extensions\` folder on your pc.
-Restart your vs code editor, and the syntax highlight should pop into place.
+It colors structs, field types, deltas (`=>`), strings, numbers, booleans, `//` comments and `export` lines.
 
+## Install
+
+Download `silver-syntax.vsix` from this repo and run:
+
+```
+code --install-extension silver-syntax.vsix
+```
+
+Or copy this folder into `~/.vscode/extensions/` and restart VS Code.
