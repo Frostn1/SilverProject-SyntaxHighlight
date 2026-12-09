@@ -1,123 +1,108 @@
 {
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
 	"name": "Silver",
+	"scopeName": "source.si",
 	"patterns": [
-		{
-			"include": "#comments"
-		},
-		{
-			"include": "#keywords"
-		},
-		{
-			"include": "#strings"
-		},
-		{
-			"include": "#strings1"
-		},
-		{
-			"include": "#numbers"
-		},
-		{
-			"include": "#structs"
-		},
-		{
-			"include": "#base"
-		},
-		{
-			"include": "#deltas"
-		}
+		{ "include": "#comments" },
+		{ "include": "#strings" },
+		{ "include": "#struct" },
+		{ "include": "#export" },
+		{ "include": "#keywords" },
+		{ "include": "#numbers" },
+		{ "include": "#struct-name" }
 	],
 	"repository": {
-		"keywords": {
-			"patterns": [
-				{
-					"name": "keyword.control.silver",
-					"match": "\\b(link|export)\\b"
-				},
-				{
-					"name": "keyword",
-					"match": "\\b(ano)\\b"
-				},
-				{
-					"name": "constant.language.boolean.silver",
-					"match": "\\b(?i:true|false)\\b"
-				}
-			]
-		},
-		"strings": {
-			"name": "string",
-			"begin": "'",
-			"end": "'",
-			"patterns": [
-				{
-					"name": "constant.character.escape.silver",
-					"match": "\\\\."
-				}
-			]
-		},
-		"strings1": {
-			"name": "string",
-			"begin": "\"",
-			"end": "\"",
-			"patterns": [
-				{
-					"name": "constant.character.escape.silver",
-					"match": "\\\\."
-				}
-			]
-		},
-		"numbers": {
-			"patterns": [
-				{
-					"name": "constant.numeric",
-					"match": "-?\\b[0-9]+(\\.[0-9]+)?\\b"
-				}
-			]
-		},
-		"structs": {
-			"patterns": [
-				{
-					"name": "support.function",
-					"match": "\\b(json|raw|yaml|base)\\b"
-				},
-				{
-					"name": "entity.name.class",
-					"match": "\\b([A-Z0-9])\\w+(?=:)\\b"
-				},
-				{
-					"name": "entity.name.type.silver",
-					"match": "\\b[A-Za-z_]\\w*(?=\\s*\\[)"
-				},
-				{
-					"name": "entity.name.type.silver",
-					"match": "(?<=<)\\s*[A-Za-z_]\\w*"
-				},
-				{
-					"name": "storage.type.silver",
-					"match": "(?<=\\.)\\s*(Text|Number|Bool|List|[A-Z]\\w*)\b(?=\\s*(,|=>|>|$))"
-				}
-			]
-		},
-		"base": {
-			"patterns": [
-				{
-					"name": "entity.name.class",
-					"match": "\\b(Text|Number|Bool|List|Struct)\\b"
-				},
-				{
-					"name": "keyword",
-					"match": "\\b(Any)\\b"
-				}
-			]
-		},
 		"comments": {
 			"name": "comment.line.double-slash.silver",
 			"match": "//.*$"
 		},
-		"deltas": {
-			"name": "keyword.operator.delta.silver",
-			"match": "=>"
+		"strings": {
+			"patterns": [
+				{
+					"name": "string.quoted.double.silver",
+					"begin": "\"",
+					"end": "\"|$"
+				},
+				{
+					"name": "string.quoted.single.silver",
+					"begin": "'",
+					"end": "'|$"
+				}
+			]
+		},
+		"numbers": {
+			"name": "constant.numeric.silver",
+			"match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+		},
+		"keywords": {
+			"patterns": [
+				{
+					"name": "keyword.control.silver",
+					"match": "\\b(struct|export|import)\\b"
+				},
+				{
+					"name": "constant.language.boolean.silver",
+					"match": "\\b(true|false)\\b"
+				}
+			]
+		},
+		"struct-name": {
+			"name": "entity.name.type.struct.silver",
+			"match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\{)"
+		},
+		"struct": {
+			"begin": "\\b(struct)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(\\{)",
+			"beginCaptures": {
+				"1": { "name": "keyword.control.silver" },
+				"2": { "name": "entity.name.type.struct.silver" }
+			},
+			"end": "\\}",
+			"patterns": [
+				{ "include": "#comments" },
+				{ "include": "#field-type" },
+				{ "include": "#formula" }
+			]
+		},
+		"field-type": {
+			"match": "(:)\\s*(?:(Text|Number|Bool|List)|([A-Za-z_][A-Za-z0-9_]*))\\b",
+			"captures": {
+				"2": { "name": "support.type.silver" },
+				"3": { "name": "entity.name.type.struct.silver" }
+			}
+		},
+		"formula": {
+			"begin": "=",
+			"beginCaptures": {
+				"0": { "name": "keyword.operator.assignment.silver" }
+			},
+			"end": "(?=[,}])",
+			"patterns": [
+				{ "include": "#comments" },
+				{ "include": "#strings" },
+				{ "include": "#numbers" },
+				{
+					"name": "keyword.operator.arithmetic.silver",
+					"match": "[-+*/]"
+				},
+				{
+					"name": "variable.other.field.silver",
+					"match": "[A-Za-z_][A-Za-z0-9_]*"
+				}
+			]
+		},
+		"export": {
+			"begin": "\\b(export)\\b",
+			"beginCaptures": {
+				"1": { "name": "keyword.control.silver" }
+			},
+			"end": "(?<![,\\n])$",
+			"patterns": [
+				{ "include": "#comments" },
+				{
+					"name": "support.function.silver",
+					"match": "\\b(json|yaml|raw|base|ts|schema|pydantic)\\b"
+				}
+			]
 		}
-	},
-	"scopeName": "source.si"
+	}
 }
